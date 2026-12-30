@@ -12,7 +12,7 @@ export function Photo({ id, name, className = "" }: { id: number | null; name: s
 export function ProductCard({ p, list = false }: { p: Card; list?: boolean }) {
   const discount = off(p.price, p.mrp);
   return (
-    <Link href={"/p/" + p.slug} className={"group h-full rounded-2xl bg-white p-2 transition duration-300 hover:shadow-lg " + (list ? "grid grid-cols-[110px_1fr] items-start gap-3 sm:grid-cols-[180px_1fr]" : "flex flex-col")} >
+    <Link href={"/p/" + p.slug} className={"group h-full rounded-xl border border-line bg-white p-2 transition duration-300 hover:-translate-y-1 hover:border-ink " + (list ? "grid grid-cols-[110px_1fr] items-start gap-3 sm:grid-cols-[180px_1fr]" : "flex flex-col")} >
       <Spotlight className="overflow-hidden rounded-lg">
         <Photo id={p.image_id} name={p.name} />
         {p.stock < 1 ? <span className="absolute left-2 top-2 rounded-md bg-ink px-2 py-0.5 text-xs font-semibold text-white">Sold out</span>
