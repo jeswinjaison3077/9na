@@ -8,7 +8,7 @@ import { checkPassword, hashPassword } from "./password";
 import { cartId, currentUser, endSession, ensureCartId, requireUser, startSession } from "./auth";
 import { cartLines, setOrderStatus, totals } from "./store";
 
-export type State = { error?: string; ok?: string };
+export type State = { error?: string; ok?: string; at?: number };
 const str = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 const safeNext = (n: string) => (/^\/(?![\/\\])/.test(n) ? n : "/account");
 
@@ -55,7 +55,7 @@ export async function addToCart(_: State, f: FormData): Promise<State> {
     [cart, variant, Math.min(qty, v.stock), v.stock]);
   revalidatePath("/", "layout");
   if (f.get("buy")) redirect("/checkout");
-  return { ok: "Added to cart" };
+  return { ok: "Added to cart", at: Date.now() };
 }
 
 export async function updateCart(f: FormData) {

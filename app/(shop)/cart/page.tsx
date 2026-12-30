@@ -3,11 +3,12 @@ import { cartId, currentUser } from "@/lib/auth";
 import { cartLines, FREE_SHIPPING, rupees, totals } from "@/lib/store";
 import { updateCart } from "@/lib/actions";
 import { Photo } from "@/components/product";
+import { Art } from "@/components/art";
 
 export const metadata = { title: "Cart" };
 export default async function Cart() {
   const lines = await cartLines(await cartId());
-  if (!lines.length) return <div className="py-16 text-center"><h1>Your cart is empty</h1><Link href="/shop" className="btn mt-4">Start shopping</Link></div>;
+  if (!lines.length) return <div className="py-12 text-center"><Art name="shopping bag" className="float mx-auto mb-4 !w-40 rounded-full" /><h1>Your cart is empty</h1><Link href="/shop" className="btn mt-4">Start shopping</Link></div>;
   const t = await totals(lines, "", (await currentUser())?.id ?? null);
   const blocked = lines.some((l) => !l.available || l.stock < l.qty);
   return (
@@ -32,7 +33,8 @@ export default async function Cart() {
       </div>
       <aside className="panel h-fit text-sm">
         <Summary t={t} />
-        {t.subtotal < FREE_SHIPPING && <p className="mt-2 text-mute">Add {rupees(FREE_SHIPPING - t.subtotal)} for free delivery.</p>}
+        <div className="mt-3"><progress aria-label="Progress to free delivery" max={FREE_SHIPPING} value={Math.min(t.subtotal, FREE_SHIPPING)} className="h-2 w-full accent-moss" />
+          <p className="text-mute">{t.subtotal < FREE_SHIPPING ? `Add ${rupees(FREE_SHIPPING - t.subtotal)} more for free delivery.` : "You have free delivery."}</p></div>
         {blocked ? <p className="mt-4 text-accent">Update the items marked above to continue.</p> : <Link href="/checkout" className="btn-accent mt-4 w-full">Checkout</Link>}
         <Link href="/shop" className="link mt-3 block text-center">Continue shopping</Link>
       </aside>

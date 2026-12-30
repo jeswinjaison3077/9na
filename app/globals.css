@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/instrument-sans";
 
 /* 9NA design system: warm paper, deep ink, one vermilion accent, square-ish corners, hairlines instead of shadows. */
 @theme {
@@ -9,8 +11,9 @@
   --color-accent: #c23d17;
   --color-moss: #24503d;
   --color-tile: #ebe7dd;
-  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-sun: #ffc94a;
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
@@ -19,7 +22,7 @@
   h1, h2, h3 { @apply font-display font-semibold tracking-tight; }
   h1 { @apply text-3xl; }
   h2 { @apply text-xl; }
-  input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]), select, textarea { @apply w-full rounded-sm border border-line bg-white px-3 py-2 text-base sm:text-sm; }
+  input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]), select, textarea { @apply w-full rounded-lg border border-line bg-white px-3 py-2 text-base sm:text-sm; }
   label > span { @apply mb-1 block text-sm text-mute; }
   :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
   button { cursor: pointer; }
@@ -28,19 +31,52 @@
 }
 
 @layer components {
-  .btn { @apply inline-flex items-center justify-center gap-2 rounded-sm px-4 py-2.5 text-sm font-medium transition active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-50 bg-ink text-white hover:bg-moss; }
-  .btn-accent { @apply inline-flex items-center justify-center gap-2 rounded-sm px-4 py-2.5 text-sm font-medium transition active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-50 bg-accent text-white hover:bg-ink; }
-  .btn-line { @apply inline-flex items-center justify-center gap-2 rounded-sm px-4 py-2.5 text-sm font-medium transition active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-50 border border-ink text-ink hover:bg-ink hover:text-white; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-50 bg-ink text-white hover:bg-moss; }
+  .btn-accent { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-50 bg-accent text-white hover:bg-ink; }
+  .btn-line { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-50 border border-ink text-ink hover:bg-ink hover:text-white; }
+  .btn-light { @apply inline-flex items-center justify-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-ink transition hover:bg-sun active:scale-[.98]; }
   .link { @apply underline underline-offset-4 hover:text-accent; }
-  .panel { @apply rounded-sm border border-line bg-white p-4; }
+  .panel { @apply rounded-xl border border-line bg-white p-4; }
   .wrap { @apply mx-auto max-w-7xl px-4 sm:px-6; }
   .grid-products { @apply grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-5; }
 }
 
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
 .rise { animation: rise .4s ease both; }
-.skeleton { @apply animate-pulse rounded-sm bg-tile; }
+.skeleton { @apply animate-pulse rounded-lg bg-tile; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 @media (min-width: 48rem) { details.group::details-content { content-visibility: visible; display: contents; } }
+
+/* effects */
+.blur-word { display: inline-block; animation: blur-in .7s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes blur-in { from { opacity: 0; filter: blur(10px); transform: translateY(.35em); } }
+
+.spotlight { position: relative; }
+.spotlight::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(220px circle at var(--x, 50%) var(--y, 50%), rgb(255 255 255 / .5), transparent 70%); }
+.spotlight:hover::after { opacity: 1; }
+
+.spark { position: absolute; width: 2px; height: 9px; border-radius: 2px; background: var(--color-accent); animation: spark .45s ease-out both; }
+@keyframes spark { from { transform: rotate(var(--r)) translateY(-6px); } to { transform: rotate(var(--r)) translateY(-28px) scaleY(.2); opacity: 0; } }
+
+.marquee { overflow: hidden; }
+.marquee-track { display: flex; width: max-content; animation: slide 30s linear infinite; }
+.marquee-set { display: flex; gap: .75rem; padding-right: .75rem; }
+.marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+.art { display: block; width: 100%; }
+.art-item { fill: none; stroke: var(--color-ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; transform-origin: 100px 165px; transition: transform .4s cubic-bezier(.3,1.6,.5,1); }
+.art-item .f { fill: #fff; }
+.group:hover .art-item { transform: rotate(-5deg) scale(1.07); }
+
+.float { animation: float 5s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-10px); } }
+
+@media (prefers-reduced-motion: reduce) { .marquee { overflow-x: auto; } .marquee-set[aria-hidden] { display: none; } }
+
+.nav-link { position: relative; padding-bottom: 4px; }
+.nav-link::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: var(--color-accent); transform: scaleX(0); transform-origin: left; transition: transform .25s; }
+.nav-link:hover::after, .nav-link:focus-visible::after { transform: scaleX(1); }

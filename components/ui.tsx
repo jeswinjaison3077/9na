@@ -4,7 +4,7 @@ import { motion, MotionConfig } from "framer-motion";
 import type { State } from "@/lib/actions";
 
 /** Form bound to a server action. Keeps typed values when the server returns an error. */
-export function ActionForm({ action, children, className, confirm }: { action: (s: State, f: FormData) => Promise<State>; children: React.ReactNode; className?: string; confirm?: string }) {
+export function ActionForm({ action, children, className, confirm, success }: { success?: React.ReactNode; action: (s: State, f: FormData) => Promise<State>; children: React.ReactNode; className?: string; confirm?: string }) {
   const [state, run, pending] = useActionState(action, {});
   return (
     <form className={className} onSubmit={(e) => {
@@ -15,6 +15,7 @@ export function ActionForm({ action, children, className, confirm }: { action: (
       startTransition(() => run(data));
     }}>
       <fieldset disabled={pending} className="contents">{children}</fieldset>
+      {!pending && state.ok && success ? <div key={state.at}>{success}</div> : null}
       <p role="status" className={`min-h-5 text-sm ${state.error ? "text-accent" : "text-moss"}`}>{pending ? "Working…" : state.error ?? state.ok}</p>
     </form>
   );

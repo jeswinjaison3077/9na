@@ -1,4 +1,5 @@
 import "./globals.css";
+import { ClickSpark } from "@/components/fx";
 
 export const dynamic = "force-dynamic";
 export const metadata = {
@@ -9,8 +10,7 @@ export const metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-IN">
-      <head><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap" /></head>
-      <body>{children}</body>
+      <body>{children}<ClickSpark /></body>
     </html>
   );
 }

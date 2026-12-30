@@ -2,6 +2,8 @@
 import { useState } from "react";
 import { addToCart } from "@/lib/actions";
 import { ActionForm } from "./ui";
+import { Art } from "./art";
+import { Toast } from "./fx";
 
 type V = { id: number; sku: string; size: string; color: string; price: number; mrp: number; stock: number; image_id: number | null };
 const inr = (p: number) => "₹" + (p / 100).toLocaleString("en-IN");
@@ -19,11 +21,11 @@ export function ProductBuy({ name, images, variants, children, header }: { name:
   return (
     <div className="grid gap-8 md:grid-cols-2">
       <div>
-        <div className="aspect-square overflow-hidden bg-tile"
+        <div className="group aspect-square overflow-hidden rounded-xl bg-tile"
           onMouseMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); setZoom(`${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`); }}
           onMouseLeave={() => setZoom(null)}>
           {img ? <img key={img} src={"/img/" + img} alt={name} className="rise size-full object-contain transition-transform duration-200" style={zoom ? { transform: "scale(2)", transformOrigin: zoom } : undefined} />
-            : <div className="flex size-full items-center justify-center p-6 text-center font-display text-mute">{name}</div>}
+            : <Art name={name} className="size-full" />}
         </div>
         {images.length > 1 && <div className="mt-2 flex gap-2 overflow-x-auto">{images.map((i) => (
           <button key={i} onClick={() => setImg(i)} aria-label="Show image" className={"size-16 shrink-0 border " + (i === img ? "border-ink" : "border-line")}><img src={"/img/" + i} alt="" className="size-full object-cover" /></button>
@@ -42,7 +44,7 @@ export function ProductBuy({ name, images, variants, children, header }: { name:
           );
         })}
         <p className={"mt-4 text-sm " + (v.stock ? "text-moss" : "text-accent")}>{v.stock === 0 ? "Out of stock" : v.stock <= 5 ? `Only ${v.stock} left` : "In stock"}</p>
-        <ActionForm action={addToCart} className="mt-2">
+        <ActionForm action={addToCart} className="mt-2" success={<Toast message="Added to cart" href="/cart" action="View cart" />}>
           <input type="hidden" name="variant" value={v.id} />
           <div className="flex flex-wrap gap-2">
             <select name="qty" aria-label="Quantity" className="!w-20">{Array.from({ length: Math.max(1, Math.min(10, v.stock)) }, (_, i) => <option key={i}>{i + 1}</option>)}</select>
