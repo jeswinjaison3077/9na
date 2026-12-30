@@ -73,6 +73,7 @@
 .group:hover .art-item { transform: rotate(-5deg) scale(1.07); }
 
 .float { animation: float 5s ease-in-out infinite; }
+.float:hover, .float:focus-visible { animation-play-state: paused; }
 @keyframes float { 50% { transform: translateY(-10px); } }
 
 @media (prefers-reduced-motion: reduce) { .marquee { overflow-x: auto; } .marquee-set[aria-hidden] { display: none; } }

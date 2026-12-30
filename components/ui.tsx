@@ -52,7 +52,7 @@ export function SearchBox({ initial = "" }: { initial?: string }) {
     <form action="/shop" onSubmit={remember} className="relative w-full" onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false); }} onFocus={load}>
       <input name="q" type="search" value={term} onChange={(e) => setTerm(e.target.value)} placeholder="Search products, brands, categories" aria-label="Search" autoComplete="off" />
       {open && (hits.length > 0 || (term.length < 2 && history.length > 0)) && (
-        <div className="absolute inset-x-0 top-full z-40 mt-1 rounded-sm border border-line bg-white py-1 text-sm">
+        <div onMouseDown={(e) => e.preventDefault()} className="absolute inset-x-0 top-full z-40 mt-1 rounded-sm border border-line bg-white py-1 text-sm">
           {term.length < 2 ? history.map((h) => <a key={h} href={"/shop?q=" + encodeURIComponent(h)} className="block px-3 py-2 text-mute hover:bg-paper">{h}</a>)
             : hits.map((h) => (
               <a key={h.id} href={"/p/" + h.slug} className="flex items-center gap-3 px-3 py-2 hover:bg-paper">

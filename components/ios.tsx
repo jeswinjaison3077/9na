@@ -31,7 +31,7 @@ function Check({ label, on, onChange }: { label: string; on: boolean; onChange: 
 export function Glide({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
     <MotionConfig reducedMotion="user">
-      <motion.div layout="position" initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={spring} whileTap={{ scale: 0.98 }} className={className}>{children}</motion.div>
+      <motion.div layout="position" initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={spring} className={className}>{children}</motion.div>
     </MotionConfig>
   );
 }
