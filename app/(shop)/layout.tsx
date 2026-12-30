@@ -5,6 +5,7 @@ import { logout, subscribe } from "@/lib/actions";
 import { ActionForm, SearchBox } from "@/components/ui";
 import { Logo } from "@/components/logo";
 import { NavLink } from "@/components/fx";
+import { Icon } from "@/components/icons";
 
 export default async function ShopLayout({ children }: { children: React.ReactNode }) {
   const user = await currentUser();
@@ -16,7 +17,7 @@ export default async function ShopLayout({ children }: { children: React.ReactNo
   return (
     <>
       {bar?.value && <p className="bg-moss px-4 py-1.5 text-center text-xs text-white">{bar.value}</p>}
-      <header className="sticky top-0 z-30 border-b border-line bg-white">
+      <header className="glass sticky top-0 z-30 border-b border-black/10">
         <div className="wrap flex flex-wrap items-center gap-x-6 gap-y-2 py-3">
           <Link href="/" aria-label="9NA home"><Logo /></Link>
           <div className="order-last w-full md:order-none md:w-auto md:flex-1"><SearchBox /></div>
@@ -46,7 +47,7 @@ export default async function ShopLayout({ children }: { children: React.ReactNo
           </div>
         </div>
       </footer>
-      <nav aria-label="Quick links" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-line bg-white sm:hidden">
+      <nav aria-label="Quick links" className="glass fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-black/10 pb-[env(safe-area-inset-bottom)] sm:hidden">
         {([["/", "Home", "M3 11 12 4l9 7v9h-6v-6H9v6H3Z"], ["/shop", "Browse", "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"], ["/wishlist", "Wishlist", "M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11Z"], [account, "Account", "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21a8 6 0 0 1 16 0"]]).map(([h, l, d]) => (
           <NavLink key={l} href={h} label={l} className="flex flex-col items-center gap-0.5 py-2 text-xs"><svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden><path d={d} /></svg></NavLink>
         ))}

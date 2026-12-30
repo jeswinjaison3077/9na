@@ -4,6 +4,7 @@ import { requireUser } from "@/lib/auth";
 import { rupees } from "@/lib/store";
 import { addressAction, logout, saveAddress } from "@/lib/actions";
 import { AddressForm } from "@/components/address";
+import { Icon, IconTile } from "@/components/icons";
 
 export const metadata = { title: "Your account" };
 export default async function Account() {
@@ -14,7 +15,7 @@ export default async function Account() {
     <div className="grid gap-10 md:grid-cols-2">
       <section><h1>Your orders</h1>
         {!orders.length && <p className="mt-2 text-mute">No orders yet.</p>}
-        {orders.map((o) => <Link key={o.number} href={"/orders/" + o.number} className="flex justify-between border-b border-line py-3 text-sm"><span><b>{o.number}</b><br />{new Date(o.created_at).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" })}</span><span className="text-right">{rupees(o.total)}<br /><span className="capitalize text-moss">{o.status.replaceAll("_", " ")}</span></span></Link>)}
+        <div className="group-list mt-3">{orders.map((o, i) => <Link key={o.number} href={"/orders/" + o.number} className="row"><IconTile name="box" i={i} /><span className="flex-1"><b>{o.number}</b><br /><span className="text-mute">{new Date(o.created_at).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" })}</span></span><span className="text-right">{rupees(o.total)}<br /><span className="capitalize text-moss">{o.status.replaceAll("_", " ")}</span></span><Icon name="chevron" className="size-4 text-black/25" /></Link>)}</div>
       </section>
       <section><h2>{u.name}</h2><p className="text-sm text-mute">{u.email}</p>
         <form action={logout}><button className="link text-sm">Log out</button></form>

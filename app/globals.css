@@ -2,18 +2,18 @@
 @import "@fontsource-variable/bricolage-grotesque";
 @import "@fontsource-variable/instrument-sans";
 
-/* 9NA design system: warm paper, deep ink, one vermilion accent, square-ish corners, hairlines instead of shadows. */
+/* 9NA design system: iOS-style grouped surfaces on light grey, deep ink, one vermilion accent, translucent bars. */
 @theme {
   --color-ink: #16201b;
-  --color-paper: #f7f5f0;
-  --color-line: #dcd8ce;
-  --color-mute: #5e665f;
+  --color-paper: #f2f2f7;
+  --color-line: #e3e3e8;
+  --color-mute: #5f5f67;
   --color-accent: #c23d17;
   --color-moss: #24503d;
-  --color-tile: #ebe7dd;
+  --color-tile: #eaeaef;
   --color-sun: #ffc94a;
-  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
@@ -22,7 +22,7 @@
   h1, h2, h3 { @apply font-display font-semibold tracking-tight; }
   h1 { @apply text-3xl; }
   h2 { @apply text-xl; }
-  input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]), select, textarea { @apply w-full rounded-lg border border-line bg-white px-3 py-2 text-base sm:text-sm; }
+  input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]), select, textarea { @apply w-full rounded-xl border border-line bg-white px-3 py-2 text-base sm:text-sm; }
   label > span { @apply mb-1 block text-sm text-mute; }
   :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
   button { cursor: pointer; }
@@ -31,23 +31,22 @@
 }
 
 @layer components {
-  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-50 bg-ink text-white hover:bg-moss; }
-  .btn-accent { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-50 bg-accent text-white hover:bg-ink; }
-  .btn-line { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-50 border border-ink text-ink hover:bg-ink hover:text-white; }
-  .btn-light { @apply inline-flex items-center justify-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-ink transition hover:bg-sun active:scale-[.98]; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-50 bg-ink text-white hover:bg-moss; }
+  .btn-accent { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-50 bg-accent text-white hover:bg-ink; }
+  .btn-line { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-50 border border-ink text-ink hover:bg-ink hover:text-white; }
+  .btn-light { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-ink transition hover:bg-sun active:scale-[.98]; }
   .link { @apply underline underline-offset-4 hover:text-accent; }
-  .panel { @apply rounded-xl border border-line bg-white p-4; }
+  .panel { @apply rounded-2xl bg-white p-4; }
   .wrap { @apply mx-auto max-w-7xl px-4 sm:px-6; }
   .grid-products { @apply grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-5; }
 }
 
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
 .rise { animation: rise .4s ease both; }
-.skeleton { @apply animate-pulse rounded-lg bg-tile; }
+.skeleton { @apply animate-pulse rounded-xl bg-tile; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
-@media (min-width: 48rem) { details.group::details-content { content-visibility: visible; display: contents; } }
 
 /* effects */
 .blur-word { display: inline-block; animation: blur-in .7s cubic-bezier(.2,.7,.2,1) both; }
@@ -80,3 +79,25 @@
 .nav-link { position: relative; padding-bottom: 4px; }
 .nav-link::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: var(--color-accent); transform: scaleX(0); transform-origin: left; transition: transform .25s; }
 .nav-link:hover::after, .nav-link:focus-visible::after { transform: scaleX(1); }
+
+/* iOS-style pieces */
+.glass { background: rgb(255 255 255 / .75); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); }
+@media (prefers-reduced-transparency: reduce) { .glass { background: #fff; backdrop-filter: none; } }
+@layer components {
+  .group-list { @apply overflow-hidden rounded-2xl bg-white; }
+  .group-list > * + * { border-top: 1px solid var(--color-line); }
+  .row { @apply flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm transition-colors active:bg-black/5; }
+}
+
+/* two sliders sharing one track */
+.range { position: relative; height: 28px; }
+.range::before, .range-fill { content: ""; position: absolute; top: 12px; height: 4px; border-radius: 4px; }
+.range::before { left: 0; right: 0; background: var(--color-line); }
+.range-fill { background: var(--color-accent); }
+.range input { position: absolute; inset: 0; width: 100%; appearance: none; background: none; pointer-events: none; }
+.range input::-webkit-slider-thumb { appearance: none; pointer-events: auto; width: 28px; height: 28px; border-radius: 50%; background: #fff; border: 1px solid #0001; box-shadow: 0 2px 6px #0004; cursor: grab; }
+.range input::-moz-range-thumb { pointer-events: auto; width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 1px solid #0001; box-shadow: 0 2px 6px #0004; cursor: grab; }
+
+/* product photos: transparent PNG cutouts sit on a tinted tile and lift on hover */
+.cutout { object-fit: contain; padding: 7%; filter: drop-shadow(0 10px 10px rgb(0 0 0 / .18)); transition: transform .45s cubic-bezier(.3,1.5,.5,1); }
+.group:hover .cutout { transform: translateY(-4px) scale(1.07) rotate(-2deg); }

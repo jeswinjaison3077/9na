@@ -8,6 +8,7 @@ import { PinCheck, ProductBuy } from "@/components/buy";
 import { Shelf } from "@/components/product";
 import { ActionForm } from "@/components/ui";
 import { Seen } from "@/components/seen";
+import { Heart } from "@/components/ios";
 
 async function load(slug: string, preview: boolean) {
   const [p] = await q(`select p.*,c.name category,c.slug category_slug from products p left join categories c on c.id=p.category_id where p.slug=$1 and ${preview ? "true" : LIVE}`, [slug]);
@@ -47,7 +48,7 @@ export default async function Product({ params, searchParams }: any) {
         <p className="text-sm uppercase tracking-wide text-mute">{p.brand}</p><h1>{p.name}</h1>
         <p className="text-sm">{reviews.length ? <a href="#reviews">★ {avg.toFixed(1)} · {reviews.length} review{reviews.length > 1 && "s"}</a> : "No reviews yet"}</p>
       </>}>
-        <form action={toggleWishlist}><input type="hidden" name="product" value={p.id} /><button className="link text-sm">{wished ? "♥ In your wishlist (remove)" : "♡ Add to wishlist"}</button></form>
+        <form action={toggleWishlist}><input type="hidden" name="product" value={p.id} /><Heart on={!!wished} /></form>
         <PinCheck />
         <ul className="mt-3 list-disc pl-5 text-sm">{lines(p.highlights).map((h) => <li key={h}>{h}</li>)}</ul>
         <dl className="mt-5 space-y-2 border-t border-line pt-4 text-sm">

@@ -24,7 +24,7 @@ export function ProductBuy({ name, images, variants, children, header }: { name:
         <div className="group aspect-square overflow-hidden rounded-xl bg-tile"
           onMouseMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); setZoom(`${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`); }}
           onMouseLeave={() => setZoom(null)}>
-          {img ? <img key={img} src={"/img/" + img} alt={name} className="rise size-full object-contain transition-transform duration-200" style={zoom ? { transform: "scale(2)", transformOrigin: zoom } : undefined} />
+          {img ? <img key={img} src={"/img/" + img} alt={name} className="rise size-full object-contain p-[6%] drop-shadow-xl transition-transform duration-200" style={zoom ? { transform: "scale(2)", transformOrigin: zoom } : undefined} />
             : <Art name={name} className="size-full" />}
         </div>
         {images.length > 1 && <div className="mt-2 flex gap-2 overflow-x-auto">{images.map((i) => (
@@ -39,7 +39,7 @@ export function ProductBuy({ name, images, variants, children, header }: { name:
           const values = [...new Set(variants.map((x) => x[key]).filter(Boolean))];
           return values.length > 0 && (
             <div key={key} className="mt-4"><p className="mb-1 text-sm capitalize text-mute">{key === "color" ? "Colour" : "Size"}</p>
-              <div className="flex flex-wrap gap-2">{values.map((x) => <button key={x} onClick={() => pick(key, x)} aria-pressed={v[key] === x} className={"rounded-sm border px-3 py-2 text-sm " + (v[key] === x ? "border-ink bg-ink text-white" : "border-line bg-white")}>{x}</button>)}</div>
+              <div className="flex flex-wrap gap-2">{values.map((x) => <button key={x} onClick={() => pick(key, x)} aria-pressed={v[key] === x} className={"rounded-full border px-4 py-2 text-sm transition active:scale-95 " + (v[key] === x ? "border-ink bg-ink text-white" : "border-line bg-white")}>{x}</button>)}</div>
             </div>
           );
         })}

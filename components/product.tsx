@@ -2,18 +2,19 @@ import Link from "next/link";
 import { Card, off, rupees } from "@/lib/store";
 import { Art } from "./art";
 import { Spotlight } from "./fx";
+import { Glide } from "./ios";
 
 export function Photo({ id, name, className = "" }: { id: number | null; name: string; className?: string }) {
-  return id ? <img src={"/img/" + id} alt={name} loading="lazy" className={"aspect-square w-full bg-tile object-cover " + className} />
+  return id ? <img src={"/img/" + id} alt={name} loading="lazy" className={"cutout aspect-square w-full bg-tile " + className} />
     : <Art name={name} className={"aspect-square " + className} />;
 }
 
-export function ProductCard({ p, i = 0, list = false }: { p: Card; i?: number; list?: boolean }) {
+export function ProductCard({ p, list = false }: { p: Card; list?: boolean }) {
   const discount = off(p.price, p.mrp);
   return (
-    <Link href={"/p/" + p.slug} className={"rise group rounded-xl border border-line bg-white p-2 transition duration-300 hover:-translate-y-1 hover:border-ink " + (list ? "col-span-full grid grid-cols-[110px_1fr] gap-4 sm:grid-cols-[180px_1fr]" : "flex flex-col")} style={{ animationDelay: `${Math.min(i, 8) * 60}ms` }}>
+    <Link href={"/p/" + p.slug} className={"group h-full rounded-2xl bg-white p-2 transition duration-300 hover:shadow-lg " + (list ? "grid grid-cols-[110px_1fr] items-start gap-3 sm:grid-cols-[180px_1fr]" : "flex flex-col")} >
       <Spotlight className="overflow-hidden rounded-lg">
-        <Photo id={p.image_id} name={p.name} className={p.image_id ? "transition duration-500 group-hover:scale-[1.06]" : ""} />
+        <Photo id={p.image_id} name={p.name} />
         {p.stock < 1 ? <span className="absolute left-2 top-2 rounded-md bg-ink px-2 py-0.5 text-xs font-semibold text-white">Sold out</span>
           : discount > 0 && <span className="absolute left-2 top-2 rounded-md bg-accent px-2 py-0.5 text-xs font-semibold text-white">{discount}% off</span>}
       </Spotlight>
@@ -34,7 +35,7 @@ export function Shelf({ title, items, href }: { title: string; items: Card[]; hr
       <div className="mb-4 flex items-baseline justify-between">
         <h2 className="!text-2xl">{title}</h2>{href && <Link href={href} className="link text-sm">View all</Link>}
       </div>
-      <div className="grid-products">{items.map((p, i) => <ProductCard key={p.id} p={p} i={i} />)}</div>
+      <div className="grid-products">{items.map((p) => <Glide key={p.id}><ProductCard p={p} /></Glide>)}</div>
     </section>
   );
 }
